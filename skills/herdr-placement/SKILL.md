@@ -21,21 +21,9 @@ Start agents only as below; any other way leaves them out of the window:
 - `hc run --bg ...` starts a terminal with no window.
 - The old TUI CLI (`herdr worktree create`, `herdr agent start`) puts it in a TUI session the app does not show. Never use the `herdr` command.
 
-Agent-box hosts (for example `pc`, WSL Ubuntu) exist so that work leaves the Mac. Run a task on a host unless it needs the Mac.
-
 ## Decide
 
-Run on the **Mac** when the task needs any of:
-
-- iOS or macOS builds, Xcode, `xcodebuild`, CocoaPods, Fastlane, TestFlight
-- the iOS Simulator, `agent-device`, `simctl`, visual iteration on the native app, store screenshots
-- an Android emulator (not practical in WSL)
-- release vaults (for example `Memoxia Release`): host tokens never include them
-- macOS-only tools or apps, or files that exist only on the Mac
-
-Everything else runs on a **host**: servers, web, shared packages, infrastructure, migrations, lint, typecheck, unit tests (including React Native Jest), docs, refactors, reviews.
-
-When the task is mixed or unclear, use the Mac and say why in one line. Tell the user which machine you picked before starting.
+Pick the machine by "Where tasks run" in `~/.claude/CLAUDE.md` (from agent-box): a host such as `pc` unless the task needs the Mac. Tell the user which machine you picked before starting.
 
 ## Create the worktree
 
