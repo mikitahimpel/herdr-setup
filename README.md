@@ -8,33 +8,28 @@ My Herdr desktop layouts, their themes and mods, keys and settings:
   count. + (⌘N) asks where the new session starts; right-click + or a row for Codex, a
   terminal and the rest. The bell (⌘⇧M) mutes agents' sounds and notifications. Switch
   with ctrl-shift-l.
-- `skills/herdr-placement`: how agents start tasks so they land in that layout (a tab per
-  task in the repo's space, in its worktree).
+- `herdr/`: a [stow](https://www.gnu.org/software/stow/) package with the `herdr-placement`
+  skill (how agents start tasks so they land in that layout: a tab per task in the repo's
+  space, in its worktree), a `Brewfile` and a `post-install` that copies the setup into Herdr.
 
-## Install on another Mac
+## Install
 
-1. Install Herdr and open it once, so it creates `~/.config/herdr-app`.
-2. Install the tools it uses:
+The dotfiles install handles it (package list line `herdr-setup main herdr`): it links the
+skill, installs `difftastic`, and runs `herdr/post-install`. Open Herdr once first, so it
+creates `~/.config/herdr-app`; until then the post-install only prints a reminder.
 
-   ```sh
-   brew install difftastic
-   ```
+`agent-history` powers conversation search. It comes from
+[wayback](https://github.com/mikitahimpel/wayback) and must be on your `PATH`. Without it, the
+search popup still lists recent conversations. `python3` is needed too, for the session
+preview and the Images panel.
 
-   `agent-history` powers conversation search. It comes from
-   [wayback](https://github.com/mikitahimpel/wayback) and must be on your `PATH`.
-   Without it, the search popup still lists recent conversations.
-   `python3` is needed too, for the session preview and the Images panel.
-
-3. Clone this repo and run `./install.sh`.
-
-The script replaces `keys.json`, `programs.json` and `settings.json`, keeping the old
-versions as `<name>.bak-<time>`, links the skills into `~/.claude/skills`, then switches
-Herdr to the `sleeve` layout.
+`post-install` replaces `keys.json`, `programs.json` and `settings.json`, keeping the old
+versions as `<name>.bak-<time>`, then switches Herdr to the `sleeve` layout.
 
 ## Update
 
 - On the Mac with the changes: run `./export.sh`, then commit and push.
-- On the other Mac: `git pull`, then `./install.sh`.
+- On the other Mac: `dotfiles update`.
 
 ## Claude after a reboot
 

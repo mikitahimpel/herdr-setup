@@ -1,13 +1,14 @@
 #!/bin/sh
-# Installs the setup into Herdr. Files it replaces are kept as <name>.bak-<time>.
+# Copies the setup into Herdr (post-install of the herdr package). The app rewrites these
+# files, so they are copies, not links. Files it replaces are kept as <name>.bak-<time>.
 set -eu
-repo=$(cd "$(dirname "$0")" && pwd)
+repo=$(cd "$(dirname "$0")/.." && pwd)
 home=${HERDR_APP_HOME:-$HOME/.config/herdr-app}
 stamp=$(date +%Y%m%d-%H%M%S)
 
 if [ ! -d "$home/mods" ]; then
-  echo "Open Herdr once first: $home isn't set up yet." >&2
-  exit 1
+  echo "herdr-setup: open the Herdr app once, then run the install again ($home isn't set up yet)."
+  exit 0
 fi
 
 for tool in agent-history difft; do
@@ -26,15 +27,6 @@ cp "$repo"/themes/*.json "$home/themes/"
 cp "$repo"/layouts/* "$home/layouts/"
 for mod in "$repo"/mods/*; do
   rsync -a --delete --exclude=.cache --exclude=gpui-kit.d.ts --exclude=jsconfig.json "$mod/" "$home/mods/$(basename "$mod")/"
-done
-
-# Agents' skills for this setup, linked so a pull here updates them.
-skills=${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}
-mkdir -p "$skills"
-for skill in "$repo"/skills/*; do
-  target="$skills/$(basename "$skill")"
-  if [ -e "$target" ] && [ ! -L "$target" ]; then mv "$target" "$target.bak-$stamp"; fi
-  ln -sfn "$skill" "$target"
 done
 
 if [ -z "${HERDR_APP_HOME:-}" ] && command -v herdr-app >/dev/null; then

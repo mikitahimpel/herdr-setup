@@ -23,7 +23,7 @@ Start agents only as below; any other way leaves them out of the window:
 
 ## Decide
 
-Pick the machine by "Where tasks run" in `~/.claude/CLAUDE.md` (from agent-box): a host such as `pc` unless the task needs the Mac. Tell the user which machine you picked before starting.
+Pick the machine by the "Where tasks run" rule: a host such as `pc` unless the task needs the Mac. Tell the user which machine you picked before starting.
 
 ## Create the worktree
 
