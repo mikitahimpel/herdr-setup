@@ -1,9 +1,9 @@
 ---
 name: herdr-placement
-description: Use when the user asks to start a task in a new herdr worktree, or to hand a task to a new agent through herdr. Decides whether the task runs on the Mac or on an agent-box host such as pc, then creates the worktree and opens the agent in the Herdr app window. Only inside herdr-core (HC_TERMINAL_ID set); in a Rex session without herdr use rex-placement instead. Uses the herdr-app and herdr-core skills, never the old herdr TUI.
+description: Use when the user asks to start a task in a new herdr worktree, or to hand a task to a new agent through herdr. Decides whether the task runs on the Mac or on an agent-box host such as pc, then creates the worktree and opens the agent in the Herdr app window. Only inside herdr-core (HC_TERMINAL_ID set); in a Rex session without herdr follow the rex rule instead. Uses the herdr-app and herdr-core skills, never the old herdr TUI.
 ---
 
-If `HC_TERMINAL_ID` is not set, stop: this session is not in herdr-core. In Rex (`REX_SESSION` set), use the rex-placement skill.
+If `HC_TERMINAL_ID` is not set, stop: this session is not in herdr-core. In Rex (`REX_SESSION` set), follow the rex rule (`~/.claude/rules/rex.md`).
 
 # Herdr placement
 
