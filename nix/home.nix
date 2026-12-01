@@ -28,10 +28,13 @@ in
 
     home.activation.herdrSetup = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       if [ "$(cat ${lib.escapeShellArg stampFile} 2>/dev/null)" != "${self}" ]; then
-        export PATH="${copyPath}"
-        if run ${self}/herdr/post-install && [ -d ${lib.escapeShellArg "${appHome}/mods"} ]; then
-          run sh -c 'echo "$1" > "$2"' _ "${self}" ${lib.escapeShellArg stampFile}
-        fi
+        # A subshell, so this PATH doesn't leak into home-manager's later steps.
+        (
+          export PATH="${copyPath}"
+          if run ${self}/herdr/post-install && [ -d ${lib.escapeShellArg "${appHome}/mods"} ]; then
+            run sh -c 'echo "$1" > "$2"' _ "${self}" ${lib.escapeShellArg stampFile}
+          fi
+        )
       fi
     '';
   };
