@@ -1,6 +1,7 @@
 #!/bin/sh
-# Copies the setup into Herdr (post-install of the herdr package). The app rewrites these
-# files, so they are copies, not links. Files it replaces are kept as <name>.bak-<time>.
+# Copies the setup into Herdr (run by the home-manager module on activation). The app
+# rewrites these files, so they are copies, not links. Files it replaces are kept as
+# <name>.bak-<time>. The source may be read-only (/nix/store); the copies are made writable.
 set -eu
 repo=$(cd "$(dirname "$0")/.." && pwd)
 home=${HERDR_APP_HOME:-$HOME/.config/herdr-app}
@@ -28,6 +29,10 @@ cp "$repo"/layouts/* "$home/layouts/"
 for mod in "$repo"/mods/*; do
   rsync -a --delete --exclude=.cache --exclude=gpui-kit.d.ts --exclude=jsconfig.json "$mod/" "$home/mods/$(basename "$mod")/"
 done
+
+# cp and rsync -a keep the source's read-only mode; Herdr must be able to rewrite its files.
+chmod -R u+w "$home/keys.json" "$home/programs.json" "$home/settings.json" \
+  "$home/themes" "$home/layouts" "$home/mods"
 
 if [ -z "${HERDR_APP_HOME:-}" ] && command -v herdr-app >/dev/null; then
   herdr-app do layout.switch --name sleeve >/dev/null 2>&1 || echo "Pick the sleeve layout in Herdr (ctrl-shift-l)."

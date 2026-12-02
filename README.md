@@ -8,15 +8,20 @@ My Herdr desktop layouts, their themes and mods, keys and settings:
   count. + (⌘N) asks where the new session starts; right-click + or a row for Codex, a
   terminal and the rest. The bell (⌘⇧M) mutes agents' sounds and notifications. Switch
   with ctrl-shift-l.
-- `herdr/`: a [stow](https://www.gnu.org/software/stow/) package with the `herdr-placement`
-  skill (how agents start tasks so they land in that layout: a tab per task in the repo's
-  space, in its worktree), a `Brewfile` and a `post-install` that copies the setup into Herdr.
+- `herdr/`: the `herdr-placement` skill (how agents start tasks so they land in that layout:
+  a tab per task in the repo's space, in its worktree), and `post-install`, which copies the
+  setup into Herdr.
+- `flake.nix`: a home-manager module (`homeManagerModules.default`, option
+  `herdr-setup.enable`) that links the skill, installs `difftastic` and runs `post-install`.
 
 ## Install
 
-The dotfiles install handles it (package list line `herdr-setup main herdr`): it links the
-skill, installs `difftastic`, and runs `herdr/post-install`. Open Herdr once first, so it
-creates `~/.config/herdr-app`; until then the post-install only prints a reminder.
+The dotfiles flake handles it: it takes this repo as a flake input and sets
+`herdr-setup.enable = true` for the Mac. On a switch the module links the skill, installs
+`difftastic`, and runs `herdr/post-install` when this repo's pinned version changed since the
+last copy (kept in `~/.config/herdr-app/.herdr-setup-source`), so changes made in the app
+survive other switches. Open Herdr once first, so it creates `~/.config/herdr-app`; until then
+the post-install only prints a reminder and the next switch tries again.
 
 `agent-history` powers conversation search. It comes from
 [wayback](https://github.com/mikitahimpel/wayback) and must be on your `PATH`. Without it, the
@@ -29,7 +34,7 @@ versions as `<name>.bak-<time>`, then switches Herdr to the `sleeve` layout.
 ## Update
 
 - On the Mac with the changes: run `./export.sh`, then commit and push.
-- On the other Mac: `dotfiles update`.
+- On the other Mac: `nix flake update herdr-setup` in the dotfiles, then switch.
 
 ## Claude after a reboot
 
